@@ -124,6 +124,21 @@
     }
   }
 
+  var themeToggle = document.getElementById("theme-toggle");
+  if (themeToggle) {
+    var savedTheme = localStorage.getItem("theme");
+    var theme = savedTheme || "dark";
+    root.setAttribute("data-theme", theme);
+    themeToggle.textContent = theme === "dark" ? "🌙" : "☀️";
+
+    themeToggle.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      themeToggle.textContent = next === "dark" ? "🌙" : "☀️";
+    });
+  }
+
   var calc = document.getElementById("bed-calc");
   if (calc) {
     var layers = document.getElementById("layers");
@@ -204,6 +219,58 @@
 
     calculate(false);
   }
+
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightbox-img");
+  var lightboxClose = document.getElementById("lightbox-close");
+  var galleryCards = document.querySelectorAll(".gallery-card[data-img]");
+
+  function openLightbox(src) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    lightboxImg.src = "";
+    document.body.style.overflow = "";
+  }
+
+  galleryCards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      openLightbox(card.getAttribute("data-img"));
+    });
+
+    card.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLightbox(card.getAttribute("data-img"));
+      }
+    });
+  });
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+  }
+
+  if (lightbox) {
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && lightbox && lightbox.classList.contains("is-open")) {
+      closeLightbox();
+    }
+  });
 
   var toast = document.getElementById("toast");
   var toastTimer;
