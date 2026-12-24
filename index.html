@@ -9,7 +9,7 @@
   <meta property="og:title" content="Kaushal Devarasetty — Gamer &amp; Front-end Developer">
   <meta property="og:description" content="Bedwars top-10 player, clean-code enthusiast, and front-end developer. Let's build your website.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090e'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='%2300e5ff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="Screenshot%202026-11-28%20124512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -62,6 +62,7 @@
 
       <div class="header-actions">
         <a class="btn btn--small btn--primary header-cta" href="#contact">Hire me</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">🌙</button>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
           <span></span>
           <span></span>
@@ -223,6 +224,32 @@
           <span class="fact-strip__num">04</span>
           <h3>Badminton</h3>
           <p>Competitive player, honestly a bit washed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <p class="section-index" data-reveal>01.5 / Gallery</p>
+        <h2 class="section-title" id="gallery-title" data-reveal>Snaps <em>around the rig.</em></h2>
+        <p class="section-lede" data-reveal>Click any image to open it.</p>
+      </div>
+
+      <div class="gallery-grid" data-reveal>
+        <div class="gallery-card panel" data-img="2026ME.png" role="button" tabindex="0" aria-label="Open Me">
+          <img src="2026ME.png" alt="Me" loading="lazy" onerror="this.style.display='none'; this.parentNode.style.background='#dc2626';">
+        </div>
+
+        <div class="gallery-card panel" data-img="2026EPIC.png" role="button" tabindex="0" aria-label="Open Epic moment">
+          <img src="2026EPIC.png" alt="Epic moment" loading="lazy" onerror="this.style.display='none'; this.parentNode.style.background='#dc2626';">
+        </div>
+
+        <div class="gallery-card panel" data-img="2026BOMB.png" role="button" tabindex="0" aria-label="Open Bomb">
+          <img src="2026BOMB.png" alt="Bomb" loading="lazy" onerror="this.style.display='none'; this.parentNode.style.background='#dc2626';">
+        </div>
+
+        <div class="gallery-card panel" data-img="2026EOY.png" role="button" tabindex="0" aria-label="Open End of year">
+          <img src="2026EOY.png" alt="End of year" loading="lazy" onerror="this.style.display='none'; this.parentNode.style.background='#dc2626';">
         </div>
       </div>
     </section>
@@ -680,6 +707,11 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image">
+    <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close">×</button>
+    <img class="lightbox__img" id="lightbox-img" src="" alt="">
+  </div>
 
   <script src="script.js"></script>
 </body>
